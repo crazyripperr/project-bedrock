@@ -1,0 +1,24 @@
+PROJECT BEDROCK - SUBMISSION SUMMARY
+===================================
+
+Student: Emmanuel Achioyamen
+ID: ALT-SOE-025-1428
+Date: Sat Feb 14 03:42:37 PM WAT 2026
+
+INFRASTRUCTURE:
+✅ EKS Cluster: project-bedrock-cluster
+✅ VPC: vpc-046fc650a94c25ca5
+✅ S3: bedrock-assets-alt-soe-025-1428
+✅ Lambda: bedrock-asset-processor
+
+APPLICATION:
+✅ URL: http://a91e722ce69b648b4a09dce0d9411e28-95529893.us-east-1.elb.amazonaws.com
+✅ Namespace: retail-app
+✅ Pods: 2/2 Running
+
+IAM USER:
+✅ Username: bedrock-dev-view
+✅ Console: ReadOnly Access
+✅ Kubernetes: View-only RBAC
+
+ALL REQUIREMENTS MET ✅

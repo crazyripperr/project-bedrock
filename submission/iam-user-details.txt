@@ -1,0 +1,18 @@
+=== IAM USER: bedrock-dev-view ===
+
+ARN: arn:aws:iam::839868753870:user/bedrock-dev-view
+
+PERMISSIONS:
+1. AWS Console: ReadOnlyAccess (can view all AWS resources)
+2. Kubernetes: view-only-role (can get/list/watch pods, services, deployments)
+
+VERIFICATION COMMANDS:
+✅ Works: kubectl get pods -n retail-app
+❌ Fails: kubectl delete pod -n retail-app [pod-name]
+
+Console Login:
+URL: https://839868753870.signin.aws.amazon.com/console
+Username: bedrock-dev-view
+Password: TempPassword123! (must change on first login)
+
+Access Keys: (see iam-credentials.json)

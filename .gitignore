@@ -1,0 +1,96 @@
+# PROJECT BEDROCK - .gitignore
+
+# ============== TERRAFORM ==============
+# Local .terraform directories
+**/.terraform/*
+
+# .tfstate files (NEVER commit state files - they contain sensitive data!)
+*.tfstate
+*.tfstate.*
+
+# Terraform lock file (optional - some prefer to commit this)
+.terraform.lock.hcl
+
+# Crash log files
+crash.log
+crash.*.log
+
+# Exclude all .tfvars files (may contain sensitive data)
+*.tfvars
+*.tfvars.json
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform plan output files
+*.tfplan
+
+# Terraform CLI configuration files
+.terraformrc
+terraform.rc
+
+
+# ============== CREDENTIALS & SECRETS ==============
+# IAM credentials (NEVER commit!)
+*credentials*.json
+iam-credentials.json
+aws-credentials.json
+
+# AWS config
+.aws/
+*.pem
+*.key
+
+# Kubernetes config (contains tokens!)
+.kube/
+*kubeconfig*
+config-bedrock-dev-view
+
+# Environment variables
+.env
+.env.*
+*.env
+
+
+
+
+# Lambda deployment packages
+*.zip
+function.zip
+
+
+# ============== BACKUPS & TEMP FILES ==============
+# Backup files
+*.backup
+*.bak
+*-backup.yaml
+aws-auth-backup.yaml
+
+# Temporary files
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# Log files
+*.log
+logs/
+
+
+# ============== IDE / EDITOR ==============
+# VS Code
+.vscode/
+*.code-workspace
+
+
+# ============== PROJECT SPECIFIC ==============
+# Keep these files OUT of git:
+deployment-info.txt
+test-image.jpg
+test-file.jpg
+test.jpg
+
+
