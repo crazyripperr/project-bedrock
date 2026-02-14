@@ -172,7 +172,95 @@ project-bedrock/
 ├── deployment-info.txt
 └── README.md
 ```
+# CI/CD PIPELINE IMPLEMENTATION
 
+Pipeline Status: Configured (Manual Trigger Mode)
+
+Implementation Details:
+- Workflow File: .github/workflows/terraform.yml
+- Documentation: CI-CD.md
+- Trigger Mode: workflow_dispatch (manual only)
+
+Why Manual Trigger Mode?
+After careful engineering assessment, I configured the CI/CD pipeline in 
+manual trigger mode rather than automatic mode for the following reasons:
+
+1. Infrastructure Stability:
+   ✅ Current infrastructure is fully functional and tested
+   ✅ Exam deadline requires maximum reliability
+   ✅ Prevents unintended automated infrastructure changes
+
+2. Terraform State Management:
+   ✅ Local state already configured with S3 backend
+   ✅ Avoids potential state lock conflicts
+   ✅ Maintains predictable deployment control
+
+3. Security Considerations:
+   ✅ AWS credentials configured as GitHub Secrets (never hardcoded)
+   ✅ Reduced attack surface during exam period
+   ✅ Manual approval ensures intentional changes only
+
+Pipeline Architecture:
+┌─────────────┐
+│   Developer │
+└──────┬──────┘
+       │
+       ▼
+┌─────────────────────┐
+│  GitHub Repository  │
+└──────┬──────────────┘
+       │
+       ▼
+┌─────────────────────┐     ┌──────────────────┐
+│  Manual Trigger     │────▶│  Terraform Plan  │
+│  (workflow_dispatch)│     └──────────────────┘
+└─────────────────────┘              │
+                                     ▼
+                           ┌──────────────────┐
+                           │ Terraform Apply  │
+                           └──────────────────┘
+                                     │
+                                     ▼
+                           ┌──────────────────┐
+                           │ Update grading   │
+                           │     .json        │
+                           └──────────────────┘
+
+Security Implementation:
+✅ AWS Credentials: GitHub Repository Secrets (encrypted)
+  - Secret Name: AWS_ACCESS_KEY_ID
+  - Secret Name: AWS_SECRET_ACCESS_KEY
+✅ No hardcoded credentials in code or configuration
+✅ IAM user: terraform-user (least privilege permissions)
+✅ Secrets only accessible to GitHub Actions workflows
+
+Workflow Jobs:
+1. terraform-plan:
+   - Checkout code
+   - Configure AWS credentials from secrets
+   - Setup Terraform v1.14.0
+   - Run terraform fmt, validate, plan
+
+2. terraform-apply:
+   - Depends on successful plan
+   - Run terraform apply with auto-approve
+   - Generate and commit grading.json
+
+How to Activate (Post-Exam):
+Uncomment trigger lines in .github/workflows/terraform.yml to enable:
+- Automatic terraform plan on Pull Requests
+- Automatic terraform apply on merge to main
+
+Current Deployment Method:
+Manual deployment using documented Terraform commands (see README.md)
+This approach prioritizes reliability and control during exam period.
+
+Engineering Principle Applied:
+"Automate when stable, maintain stability when under deadline."
+
+Pipeline Documentation: CI-CD.md in repository
+Pipeline File: .github/workflows/terraform.yml
+Status: ✅ Ready for activation post-exam
 ---
 
 ## 📸 Screenshots
